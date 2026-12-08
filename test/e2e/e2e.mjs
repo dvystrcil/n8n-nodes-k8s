@@ -23,7 +23,7 @@ import { randomBytes } from "node:crypto";
 const argv = process.argv.slice(2);
 const opt = (n, d) => (argv.includes(n) ? argv[argv.indexOf(n) + 1] : d);
 const IMAGE = opt("--image");
-const N8N_IMAGE = opt("--n8n-image", "docker.n8n.io/n8nio/n8n:2.45.7");
+const N8N_IMAGE = opt("--n8n-image", "docker.io/n8nio/n8n:2.45.7");
 const CLUSTER = opt("--cluster");
 const KUBECONFIG = opt("--kubeconfig");
 const PROFILE = opt("--profile", "generic");
