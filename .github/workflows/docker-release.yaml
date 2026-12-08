@@ -59,11 +59,9 @@ jobs:
           username: ${{ env.HB_USERNAME }}
           password: ${{ env.HB_PASSWORD }}
 
-      - uses: docker/setup-buildx-action@v4
-        with:
-          buildkitd-config-inline: |
-            [registry."harbor-core.harbor.svc.cluster.local"]
-              ca=["/etc/ssl/certs/ca-certificates.crt"]
+      # Shared buildkitd.toml: harbor-core CA, and Docker Hub FROM pulls through
+      # Harbor's dockerhub-proxy with fallback to Docker Hub (homelab#2764).
+      - uses: dvystrcil/release-action/setup-buildx@v1
 
       - name: Extract metadata
         id: meta
